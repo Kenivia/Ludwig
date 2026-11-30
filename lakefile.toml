@@ -1,13 +1,9 @@
 name = "Ludwig"
 version = "0.1.0"
-defaultTargets = ["ludwig"]
+defaultTargets = ["Ludwig"]
 
 [[lean_lib]]
 name = "Ludwig"
-
-[[lean_exe]]
-name = "ludwig"
-root = "Main"
 
 [[require]]
 name = "mathlib"
