@@ -53,7 +53,7 @@ instance instMulActionX (G : Type) [Group G] (p n : Nat) :
 
   smul := fun g S =>
     ⟨(fun x : G => g * x) '' S.1, by
-      exact (Nat.card_congr (imageEquiv (leftMulEquiv G g) S.1)).symm.trans S.2
+      (Nat.card_congr (imageEquiv (leftMulEquiv G g) S.1)).symm.trans S.2
     ⟩
 
   one_smul := by
@@ -73,6 +73,38 @@ instance instMulActionX (G : Type) [Group G] (p n : Nat) :
     funext x
     simp [mul_assoc]
 
+-- the orbit of a subset S under the left multiplication action--
+def orbitOf (G : Type) [Group G] (p n : Nat)
+    (S : X G p n) : Set (X G p n) :=
+  {T | ∃ g : G, g • S = T}
+
+def sylowToX (G : Type) [Group G] (p n : Nat)
+    (P : SylowSubgroups G p n) : X G p n :=
+  ⟨(P.1 : Set G), by
+    simpa using P.2
+  )
+
+#check sylowToX
+
+lemma sylow_smul_eq_self (G: Type) [Group G]
+    (p n : Nat) (P : SylowSubgroups G p n)
+    (g: G)(hg : g ∈ P.1) :
+    g • sylowToX G p n P = sylowToX G p n P := by
+  apply Subtype.ext
+  change (fun x : G => g * x) '' (P.1 : Set G) = P.1
+  ext x
+  constructor
+  . rintro ⟨y, hy, rfl⟩
+    exact P.1.mul_mem hg hy
+  . intro hx
+    refine ⟨ g⁻¹ * x, P.1.mul_mem (P.1.inv_mem hg) hx, ?_⟩
+    simp [mul_assoc]
+
+
+lemma mem_orbitOf (G : Type) [Group G] (p n : Nat)
+    (S T : X G p n) :
+    T ∈ orbitOf G p n S ↔ ∃ g : G, g • S = T := by
+  rfl
 
 -- lemma X_equals_sum_of_orb_G (G: Type) [Group G] [Finite G]
 
