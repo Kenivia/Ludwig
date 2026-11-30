@@ -58,12 +58,15 @@ lemma lemma_3_4_ii (p n m : Nat)
 
   sorry
 
-lemma card_X_congruent_to_m_mod_p (G:Type) [Group G][Finite G] (hG: Nat.card G = m * p ^ n) :
+lemma card_X_congruent_to_m_mod_p (G:Type) [Group G][Finite G]
+(hp : p.Prime)
+(hmp: (Nat.gcd m p) = 1)
+ (hG: Nat.card G = m * p ^ n) :
  Nat.card (X G p n) ≡ m [MOD p] := by
 
     have h1 := card_X_equals_binomial G hG
-    have h2 := lemma_3_4_ii p n m
-    exact h1 ▸  h2
+    have h2 := lemma_3_4_ii p n m hp hmp
+    exact h1 ▸ h2
 
 lemma p_does_not_divide_X (G: Type)[Group G] [Finite G]
 (p n : Nat)
