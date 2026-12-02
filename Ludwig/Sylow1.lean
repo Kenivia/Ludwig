@@ -108,6 +108,23 @@ lemma mem_orbitOf (G : Type) [Group G] (p n : Nat)
 
 -- lemma X_equals_sum_of_orb_G (G: Type) [Group G] [Finite G]
 
+noncomputable def stabiliserOf (G : Type) [Group G] [Finite G] (p n : Nat)
+  (S : X G p n):
+  Finset G := by
+  classical
+  letI := Fintype.ofFinite G
+  exact Finset.univ.filter fun g => g • S = S
+
+theorem prop_3_5_claim_1 (G: Type) [Group G] [Finite G] (p m n : Nat)
+(S : (X G p n))
+(S_contains_1: (1 : G) ∈ S.1)
+(G_equals_pnm:  Nat.card G = m  * p ^ n)
+(S_equals_pn: Nat.card S = p ^ n)
+(p_does_not_divide_orbit: ¬ (p ∣ Nat.card (MulAction.orbit G S))):
+S.1 = (stabiliserOf G p n S: Set G) := by
+
+  sorry
+
 
 theorem prop_3_5 (G: Type) [Group G] [Finite G] (hG: Nat.card G = m * p ^ n)
 (pm_coprime : Nat.gcd p m = 1)
